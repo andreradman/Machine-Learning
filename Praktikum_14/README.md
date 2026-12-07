@@ -12,7 +12,7 @@ CARA MENJALANKAN (Mac/Linux, dari folder proyek)
 2. python3 -m venv venv && source venv/bin/activate
 3. pip install -r requirements.txt
 4. python notebook_training.py        -> menghasilkan model_terbaik.pkl (tutup jendela grafik bila muncul)
-5. streamlit run app.py               -> buka http://localhost:8501
+5. streamlit run app.py               -> buka http://localhost:8501 / https://skrining-asma.streamlit.app
 
 CATATAN
 - Dataset Kaggle ini sintetis dan tidak memuat pola gejala-asma (lihat laporan, Bagian 2), sehingga
