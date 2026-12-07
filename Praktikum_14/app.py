@@ -47,9 +47,16 @@ except FileNotFoundError:
              "sama dengan `app.py` di repository.")
     st.stop()
 
-model = bundle["pipeline"]
 bounds = bundle["bounds"]
 fitur_input = bundle["fitur_input"]
+
+# Semua model hasil training (fallback ke satu model bila pkl lama tanpa 'semua_model')
+SEMUA_MODEL = bundle.get("semua_model") or {bundle["nama_model"]: bundle["pipeline"]}
+IMPORTANCE_SEMUA = bundle.get("importance_semua") or {bundle["nama_model"]: bundle.get("importance", {})}
+# Urutan: Decision Tree dulu (pilihan utama), lalu model lainnya
+MODEL_UTAMA = "Decision Tree" if "Decision Tree" in SEMUA_MODEL else bundle["nama_model"]
+DAFTAR_MODEL = [MODEL_UTAMA] + [n for n in SEMUA_MODEL if n != MODEL_UTAMA]
+model = SEMUA_MODEL[MODEL_UTAMA]
 
 # ---------- Definisi input ----------
 YN = {"Tidak": 0, "Ya": 1}
@@ -128,9 +135,15 @@ with st.sidebar:
               use_container_width=True)
     st.button("Reset Form", on_click=isi_contoh, args=(DEFAULT,), use_container_width=True)
     st.divider()
-    pilihan = bundle["nama_model"]
-    model = bundle["pipeline"]
-    st.caption(f"Model ML (terpilih): **{pilihan}**")
+    st.subheader("Pilih Model ML")
+    pilihan = st.selectbox(
+        "Model yang dipakai untuk prediksi",
+        DAFTAR_MODEL,
+        index=DAFTAR_MODEL.index(MODEL_UTAMA),
+        format_func=lambda n: f"{n} (utama)" if n == MODEL_UTAMA else n,
+        key="pilih_model",
+    )
+    model = SEMUA_MODEL[pilihan]
     m = bundle.get("metrik", {}).get(pilihan)
     if m:
         st.caption(f"Data uji: Recall {m['Recall']:.2f} · ROC-AUC {m['ROC_AUC']:.2f} · F1 {m['F1_Test']:.2f}")
@@ -267,6 +280,6 @@ if st.button("Prediksi Risiko", type="primary"):
         for x in pemicu: st.markdown(f"- {x}")
     else:
         st.write("Tidak ada faktor risiko menonjol pada input.")
-    with st.expander("Faktor terpenting menurut model (global)"):
-        st.bar_chart(pd.Series(bundle["importance"]).sort_values())
+    with st.expander(f"Faktor terpenting menurut model {pilihan} (global)"):
+        st.bar_chart(pd.Series(IMPORTANCE_SEMUA.get(pilihan, {})).sort_values())
     st.caption("Hasil ini adalah estimasi statistik dari data historis, bukan diagnosis medis.")
