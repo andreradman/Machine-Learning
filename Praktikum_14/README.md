@@ -5,7 +5,6 @@ ISI PAKET
 - app.py                                         : aplikasi Streamlit
 - requirements.txt                               : daftar library
 - .streamlit/config.toml                         : tema terang
-- laporan_dan_presentasi.md                      : draf laporan ilmiah + outline presentasi
 
 CARA MENJALANKAN (Mac/Linux, dari folder proyek)
 1. Taruh asthma_disease_data.csv di folder ini.
