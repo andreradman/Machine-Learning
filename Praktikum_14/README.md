@@ -14,6 +14,6 @@ CARA MENJALANKAN (Mac/Linux, dari folder proyek)
 5. streamlit run app.py               -> buka http://localhost:8501 / https://skrining-asma.streamlit.app
 
 CATATAN
-- Dataset Kaggle ini sintetis dan tidak memuat pola gejala-asma (lihat laporan, Bagian 2), sehingga
+- Dataset Kaggle ini sintetis dan tidak memuat pola gejala-asma, sehingga
   model ML dapat bertentangan dengan logika klinis. Aplikasi menampilkan peringatan untuk kasus ini.
 - Gunakan versi scikit-learn yang sama saat training dan menjalankan aplikasi.
